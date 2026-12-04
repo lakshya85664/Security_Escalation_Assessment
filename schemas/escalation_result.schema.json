@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Security Escalation Result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "case_id",
+    "queue",
+    "assigned_role",
+    "status",
+    "automation_paused",
+    "acknowledgment_deadline",
+    "escalation_id",
+    "created_at",
+    "policy_version"
+  ],
+  "properties": {
+    "case_id": {
+      "type": "string"
+    },
+    "queue": {
+      "type": "string"
+    },
+    "assigned_role": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "created",
+        "awaiting_acknowledgment",
+        "more_info_required",
+        "acknowledged",
+        "resolved",
+        "re_escalated",
+        "expired",
+        "rejected"
+      ]
+    },
+    "automation_paused": {
+      "type": "boolean"
+    },
+    "acknowledgment_deadline": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "escalation_id": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "policy_version": {
+      "type": "string"
+    }
+  }
+}

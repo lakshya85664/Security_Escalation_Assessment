@@ -1,0 +1,28 @@
+policy:
+  policy_id: security_escalation_v1
+  version: "1.0"
+
+routes:
+  low:
+    queue: support_queue
+    assigned_role: support_supervisor
+    acknowledgment_timeout_seconds: 900
+
+  medium:
+    queue: security_review_queue
+    assigned_role: security_analyst
+    acknowledgment_timeout_seconds: 600
+
+  high:
+    queue: security_incident_queue
+    assigned_role: security_lead
+    acknowledgment_timeout_seconds: 300
+
+  critical:
+    queue: security_on_call_queue
+    assigned_role: security_supervisor
+    acknowledgment_timeout_seconds: 120
+
+no_response:
+  queue: security_incident_queue
+  assigned_role: security_lead

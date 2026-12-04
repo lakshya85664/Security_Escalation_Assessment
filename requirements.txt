@@ -1,0 +1,4 @@
+-e .
+PyYAML>=6.0
+jsonschema>=4.0
+streamlit>=1.68.0
